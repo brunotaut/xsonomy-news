@@ -49,7 +49,7 @@ const MAX_ARTICLES = maxIx >= 0 ? Number(args[maxIx + 1]) : Number(process.env.R
 const LLM_GATE_MAX = Number(process.env.LLM_GATE_MAX || 40);   // new names per kind per run
 const MAX_SOURCE_URLS = 3;
 
-// article_companies.confidence is a real; mention_type carries the label.
+// Store confidence separately from the role of the mention.
 const CONF_SCORE = { high: 0.9, medium: 0.6, low: 0.3 };
 
 async function main() {
@@ -469,7 +469,7 @@ async function main() {
       if (!d) { complete = false; continue; }
       if (d.entityId) acRows.push({
         article_id: art.id, company_id: d.entityId,
-        confidence: CONF_SCORE[d.confidence || "high"], mention_type: d.confidence || "high",
+        confidence: CONF_SCORE[d.confidence || "high"], mention_type: "mentioned",
       });
     }
     for (const raw of art.products || []) {
