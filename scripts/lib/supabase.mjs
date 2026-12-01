@@ -107,6 +107,8 @@ export async function fetchAnalyzedUrls(urls, { chunk = 100 } = {}) {
 // Fetch a page of not-yet-analyzed rows (analyzed_at IS NULL), newest first.
 // Because the backfill stamps analyzed_at as it goes, calling this repeatedly
 // with offset 0 walks the whole table without needing pagination bookkeeping.
+const historicalImport = "eq.2026-12-01T00:49:51.258326Z";
+
 export async function fetchUnanalyzedBatch(limit = 50) {
   const { url, serviceKey, anonKey } = sbConfig();
   const key = serviceKey || anonKey;
@@ -114,6 +116,7 @@ export async function fetchUnanalyzedBatch(limit = 50) {
   const q = new URL(`${url}/rest/v1/articles`);
   q.searchParams.set("select", "url,title,summary");
   q.searchParams.set("analyzed_at", "is.null");
+  q.searchParams.set("scraped_at", historicalImport);
   q.searchParams.set("order", "published_at.desc.nullslast");
   q.searchParams.set("limit", String(limit));
   const res = await sbFetch(q, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
@@ -125,7 +128,7 @@ export async function fetchUnanalyzedBatch(limit = 50) {
 export async function countUnanalyzed() {
   const { url, serviceKey, anonKey } = sbConfig();
   const key = serviceKey || anonKey;
-  const res = await sbFetch(`${url}/rest/v1/articles?select=id&analyzed_at=is.null`, {
+  const res = await sbFetch(`${url}/rest/v1/articles?select=id&analyzed_at=is.null&scraped_at=${encodeURIComponent(historicalImport)}`, {
     method: "HEAD",
     headers: { apikey: key, Authorization: `Bearer ${key}`, Prefer: "count=exact", Range: "0-0" },
   });
@@ -381,6 +384,7 @@ export async function fetchUnresolvedArticles(limit = 150) {
   q.searchParams.set("select", "id,url,title,companies,products,entity_evidence");
   q.searchParams.set("analyzed_at", "not.is.null");
   q.searchParams.set("entities_resolved_at", "is.null");
+  q.searchParams.set("scraped_at", historicalImport);
   q.searchParams.set("order", "published_at.desc.nullslast");
   q.searchParams.set("limit", String(limit));
   const res = await sbFetch(q, { headers: { apikey: key, Authorization: `Bearer ${key}` } });

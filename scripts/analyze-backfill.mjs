@@ -20,6 +20,8 @@
 //
 // Env: SUPABASE_URL, SUPABASE_SERVICE_KEY, ANTHROPIC_API_KEY. See .env.example.
 
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { loadDotenv } from "./lib/http.mjs";
 import {
   fetchUnanalyzedBatch, countUnanalyzed, patchAnalysis,
@@ -94,6 +96,11 @@ async function main() {
   const left = await countUnanalyzed().catch(() => null);
   console.log(`\nDone. processed=${processed} written=${ok} llmSkip=${llmErr} writeErr=${writeErr}. Remaining unanalyzed: ${left ?? "?"}.`);
   if (left && left > 0 && !DRY) console.log("Re-run to continue (it resumes automatically).");
+  if (!DRY && left === 0) {
+    const resolver = fileURLToPath(new URL("./resolve-entities.mjs", import.meta.url));
+    execFileSync(process.execPath, [resolver, "--max", "250"], { stdio: "inherit" });
+  }
+
 }
 
 // Evidence-only pass. Same extraction call, but the ONLY thing written is
