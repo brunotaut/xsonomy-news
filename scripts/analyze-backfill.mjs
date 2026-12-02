@@ -98,7 +98,7 @@ async function main() {
   if (left && left > 0 && !DRY) console.log("Re-run to continue (it resumes automatically).");
   if (!DRY && left === 0) {
     const resolver = fileURLToPath(new URL("./resolve-entities.mjs", import.meta.url));
-    execFileSync(process.execPath, [resolver, "--max", "250"], { stdio: "inherit" });
+    execFileSync(process.execPath, [resolver, "--max", "1000"], { stdio: "inherit" });
   }
 
 }
