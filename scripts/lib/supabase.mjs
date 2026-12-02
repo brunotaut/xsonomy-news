@@ -107,7 +107,7 @@ export async function fetchAnalyzedUrls(urls, { chunk = 100 } = {}) {
 // Fetch a page of not-yet-analyzed rows (analyzed_at IS NULL), newest first.
 // Because the backfill stamps analyzed_at as it goes, calling this repeatedly
 // with offset 0 walks the whole table without needing pagination bookkeeping.
-const historicalImport = "eq.2026-12-02T15:07:38.214792Z";
+const historicalImport = "eq.2026-12-02T22:33:24.334471Z";
 
 export async function fetchUnanalyzedBatch(limit = 50) {
   const { url, serviceKey, anonKey } = sbConfig();
