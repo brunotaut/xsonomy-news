@@ -96,7 +96,7 @@ async function main() {
   const left = await countUnanalyzed().catch(() => null);
   console.log(`\nDone. processed=${processed} written=${ok} llmSkip=${llmErr} writeErr=${writeErr}. Remaining unanalyzed: ${left ?? "?"}.`);
   if (left && left > 0 && !DRY) console.log("Re-run to continue (it resumes automatically).");
-  if (!DRY && left === 0) {
+  if (!DRY && left !== null) {
     const resolver = fileURLToPath(new URL("./resolve-entities.mjs", import.meta.url));
     execFileSync(process.execPath, [resolver, "--max", "1000"], { stdio: "inherit" });
   }
