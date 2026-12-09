@@ -407,7 +407,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // `model` lets a caller override the repo default per job: the entity pass is
 // cheap and high-volume, while a judgement that gets published unreviewed is
 // worth a stronger model.
-export async function anthropicMessage({ system, user, maxTokens = 1024, retries = 4, model } = {}) {
+export async function anthropicMessage({ system, user, maxTokens = 1024, retries = 4, model, tools } = {}) {
   const key = process.env.ANTHROPIC_API_KEY;
   let lastErr;
   for (let attempt = 0; attempt <= retries; attempt++) {
@@ -428,6 +428,7 @@ export async function anthropicMessage({ system, user, maxTokens = 1024, retries
           temperature: 0,
           system,
           messages: [{ role: "user", content: user }],
+          ...(tools?.length ? { tools } : {}),
         }),
       });
       clearTimeout(t);
@@ -436,6 +437,7 @@ export async function anthropicMessage({ system, user, maxTokens = 1024, retries
         return {
           text: (data.content || []).map((b) => b.text || "").join(""),
           stopReason: data.stop_reason || null,
+          ...(tools?.length ? { content: data.content || [] } : {}),
           usage: data.usage || null,
           model: data.model || null,
         };
