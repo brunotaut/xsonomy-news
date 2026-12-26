@@ -26,6 +26,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
   <script>__CONFIG__</script>
+  <style>
+    .site-head nav a.incidents { color: #ffab66; }
+    .site-head nav a.incidents:hover { color: #ffd2ad; }
+    @media (max-width: 1100px) {
+      .site-head .wrap { height: auto; flex-wrap: wrap; gap: 12px; padding-block: 12px; }
+      .site-head nav { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 12px 16px; }
+      .site-head nav a { margin-left: 0; white-space: nowrap; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-head">
@@ -35,6 +44,8 @@
         <a href="./" aria-current="page">News</a>
         <a href="digest/">Monthly Digest</a>
         <a href="/articles/">Articles</a>
+        <a class="incidents" href="https://xsonomy.com/drone-incidents/">Drone Incidents</a>
+        <a href="https://xsonomy.com/landscape/?domain=counter-uas">CUAV Landscape</a>
       </nav>
     </div>
   </header>
